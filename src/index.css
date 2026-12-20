@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-poster: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* =========================
+   Theme Tokens (Monochrome Editorial)
+   ========================= */
+:root,
+html.dark {
+  --bg: #050505;
+  --bg-elevated: #0e0e11;
+  --fg: #f5f5f7;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
+  --poster-text: #f5f5f5;
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(20, 20, 24, 0.55) 55%,
+    rgba(10, 10, 12, 0.72) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-highlight-top: rgba(255, 255, 255, 0.24);
+  --glass-highlight-left: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.9), 0 4px 18px -8px rgba(0, 0, 0, 0.7);
+  --pill-bg: rgba(255, 255, 255, 0.06);
+  --pill-bg-hover: rgba(255, 255, 255, 0.13);
+  --pill-border: rgba(255, 255, 255, 0.15);
+  --primary-bg: #f5f5f5;
+  --primary-fg: #050505;
+  --spotlight-color: rgba(255, 255, 255, 0.14);
+  --border-glow: rgba(255, 255, 255, 0.45);
+  --contact-hover-bg: rgba(255, 255, 255, 0.11);
+  --contact-hover-border: rgba(255, 255, 255, 0.28);
+  --selection-bg: rgba(255, 255, 255, 0.22);
+  --selection-fg: #ffffff;
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --fade-bottom: linear-gradient(to top, #050505 0%, rgba(5, 5, 5, 0.88) 18%, rgba(5, 5, 5, 0) 54%);
+  --studio-halo: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 66%);
+  --nav-bg: rgba(8, 8, 10, 0.72);
+  --nav-border: rgba(255, 255, 255, 0.1);
+  --toggle-track: #f5f5f5;
+  --toggle-knob: #09090b;
+  color-scheme: dark;
+}
+
+html.light {
+  --bg: #f4f4f5;
+  --bg-elevated: #ffffff;
+  --fg: #09090b;
+  --fg-muted: #52525b;
+  --fg-subtle: #71717a;
+  --poster-text: #09090b;
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(248, 248, 250, 0.78) 60%,
+    rgba(240, 240, 243, 0.82) 100%
+  );
+  --glass-border: rgba(9, 9, 11, 0.1);
+  --glass-highlight-top: rgba(255, 255, 255, 1);
+  --glass-highlight-left: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 22px 50px -24px rgba(9, 9, 11, 0.2), 0 4px 16px -8px rgba(9, 9, 11, 0.08);
+  --pill-bg: rgba(9, 9, 11, 0.05);
+  --pill-bg-hover: rgba(9, 9, 11, 0.11);
+  --pill-border: rgba(9, 9, 11, 0.13);
+  --primary-bg: #09090b;
+  --primary-fg: #f4f4f5;
+  --spotlight-color: rgba(9, 9, 11, 0.08);
+  --border-glow: rgba(9, 9, 11, 0.28);
+  --contact-hover-bg: rgba(9, 9, 11, 0.08);
+  --contact-hover-border: rgba(9, 9, 11, 0.24);
+  --selection-bg: rgba(9, 9, 11, 0.16);
+  --selection-fg: #09090b;
+  --grid-line: rgba(9, 9, 11, 0.055);
+  --fade-bottom: linear-gradient(to top, #f4f4f5 0%, rgba(244, 244, 245, 0.9) 18%, rgba(244, 244, 245, 0) 54%);
+  --studio-halo: radial-gradient(circle at 50% 42%, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.025) 36%, transparent 68%);
+  --nav-bg: rgba(244, 244, 245, 0.78);
+  --nav-border: rgba(9, 9, 11, 0.09);
+  --toggle-track: #09090b;
+  --toggle-knob: #f4f4f5;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+}
+
+.font-poster {
+  font-family: var(--font-poster);
+}
+
+/* =========================
+   Editorial Spatial Glass Surfaces
+   ========================= */
+.spatial-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight-top),
+    inset 1px 0 0 0 var(--glass-highlight-left),
+    var(--glass-shadow);
+  transition: background 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spatial-pill {
+  background: var(--pill-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--pill-border);
+  color: var(--fg);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.spatial-pill:hover {
+  background: var(--pill-bg-hover);
+}
+
+.contact-tile {
+  border-color: var(--pill-border);
+  background-color: var(--pill-bg);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.contact-tile:hover {
+  background-color: var(--contact-hover-bg);
+  border-color: var(--contact-hover-border);
+}
+
+.editorial-btn-primary {
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  border: 1px solid var(--primary-bg);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+}
+
+.editorial-btn-primary:hover {
+  opacity: 0.92;
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.65);
+}
+
+.editorial-nav-bar {
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, #000 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, #000 18%, transparent 80%);
+}
+
+/* Fine editorial film grain */
+.film-grain {
+  background-image: radial-gradient(rgba(128, 128, 128, 0.22) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+  opacity: 0.05;
+}
+
+/* Dramatic monochrome portrait styling matching editorial poster */
+.portrait-mono {
+  filter: grayscale(100%) contrast(1.16) brightness(0.96);
+  transition: filter 0.45s ease;
+}
+
+html.light .portrait-mono {
+  filter: grayscale(100%) contrast(1.08) brightness(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

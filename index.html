@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Ashwani Tyagi" />
+    <title>Ashwani Tyagi — Web Developer &amp; CSE Student</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Ashwani Tyagi — Web Developer and 2nd-year Computer Science Engineering student specializing in the MERN stack."
+    />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ashwani Tyagi — Web Developer &amp; CSE Student" />
+    <meta
+      property="og:description"
+      content="Full-stack MERN developer and 2nd-year CSE student at R.K.G.I.T, Ghaziabad. Explore projects, skills, education, and contact links."
+    />
+    <meta property="og:image" content="./ashwani-portrait.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ashwani Tyagi — Web Developer &amp; CSE Student" />
+    <meta
+      name="twitter:description"
+      content="Full-stack MERN developer and 2nd-year CSE student at R.K.G.I.T, Ghaziabad."
+    />
+    <meta name="twitter:image" content="./ashwani-portrait.png" />
+
+    <!-- Favicon (avoids 404 /favicon.ico requests in production) -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Restore saved theme before first paint (prevents flash on reload) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ashwani-portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(theme);
+          root.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f4f5' : '#050505');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
